@@ -1,0 +1,13 @@
+/* Perfil, parte Amigos: ranking, pedidos e a comparação com um amigo */
+.ft { display: grid; place-items: center; flex: none; width: 37px; height: 37px; border-radius: 50%; overflow: hidden; background: var(--paper-3); } .ft svg { width: 100%; height: 100%; } .ft.g { width: 62px; height: 62px; }
+.arroba { overflow-wrap: anywhere; } h2 .arroba { font-weight: 400; }
+.rkl { list-style: none; margin: 12px 0 0; padding: 0; } .rkl li + li { border-top: 1px solid var(--line); } .rkl .row { gap: 9px; } .rkl .eu { background: var(--amber-bg); } .rkl .tx small { display: block; color: var(--ink-3); font-size: 12.5px; line-height: 1.2; }
+.rkl .row > small { color: var(--ink-3); font-size: 13px; }
+.ps { flex: none; display: grid; place-items: center; min-width: 27px; height: 27px; padding: 0 3px; border-radius: 14px; font: 400 14.5px/1 var(--display); color: var(--ink-2); } .ps.p1 { background: var(--gold); color: var(--gold-ink); } .ps.p2 { background: #d5d8df; color: var(--ink); } .ps.p3 { background: #e2b48a; color: var(--gold-ink); }
+.rkl .v { flex: none; text-align: right; } .rkl .v b { display: block; font: 400 19.5px/1 var(--display); } .rkl .v small { display: block; margin-top: 2px; color: var(--ink-3); font-size: 12px; line-height: 1.2; } .rkl .chip { width: 35px; height: 35px; flex: none; }
+.rkl .fogo { display: flex; align-items: center; gap: 4px; } .rkl .fogo b { font-size: 19.5px; } .rkl .fogo small { margin: 0; min-width: 26px; text-align: left; } .rkl .flame { width: 19px; height: 19px; }
+.pede { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; } .pede .btn.sm { padding: 5px 10px; }
+.vs { width: 100%; border-collapse: collapse; margin: 9px 0 14px; } .vs th { font-weight: 500; text-align: left; font-size: 14px; line-height: 1.25; } .vs thead th { font-weight: 600; font-size: 13px; text-align: center; overflow-wrap: anywhere; padding: 0 4px 6px; } .vs tbody tr { border-top: 1px solid var(--line); } .vs tbody th { padding: 7px 0; } .vs td { width: 30%; text-align: center; font: 400 17.5px/1 var(--display); padding: 5px 4px; } .vs td small { font: 400 12.5px/1.2 "Rubik", sans-serif; color: var(--ink-3); } .vs .chip { width: 29px; height: 29px; margin: 0 auto; }
+@media (max-width: 359px) { .pede { display: flex; flex-wrap: wrap; } .pede .arroba { flex: 1 1 calc(100% - 50px); } .pede .btn { flex: 1; } .rkl .row { padding-inline: 8px; gap: 7px; } }
+/* celular deitado: a coluna do cartão é estreita para as quatro partes numa linha */
+@media (min-aspect-ratio: 1/1) and (max-width: 1159px) { #tab-perfil .gruda .seg { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }

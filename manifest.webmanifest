@@ -1,0 +1,19 @@
+{
+  "id": "/poker_trainer-releases/",
+  "name": "Poker Trainer",
+  "short_name": "Poker Trainer",
+  "description": "Treino grátis de Texas Hold'em em português: mãos curtas com a conta explicada. Sem dinheiro e sem aposta. Para maiores de 18 anos.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c5637",
+  "theme_color": "#0c5637",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

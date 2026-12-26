@@ -1,0 +1,41 @@
+/* O cadastro do celular: criar a conta, entrar com a senha, e a escolha da foto e do nome. A base é a de entrar.css. */
+.foto { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.ent p.ent-lema { margin: -10px 0 20px; font-size: 14.5px; line-height: 1.35; color: rgba(255, 250, 240, .9); text-wrap: balance; } @media (max-height: 700px) { .ent p.ent-lema { margin: -8px 0 15px; font-size: 14px; } }
+.cad-tela .ent-base { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
+.ent.cad-tela .ent-ceu { flex: 1 1 0; min-height: 64px; } .ent.cad-tela { justify-content: center; }
+.ent.cad-tela .ent-nome { margin-bottom: 14px; font-size: 30px; }
+.ent-form.cad { gap: 11px; }
+.cad-campo { position: relative; display: grid; gap: 5px; } .ent-form .cad-campo label { font-size: 14px; font-weight: 600; } .cad-campo label span { font-weight: 400; opacity: .85; }
+.ent-form .cad-campo input { height: 46px; margin: 0; font-size: 16.5px; } .cad-campo:has(.cad-olho) input { padding-right: 92px; }
+.cad-olho { position: absolute; right: 0; bottom: 0; height: 46px; padding: 0 14px; border: 0; background: none; color: #14593a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cad .cad-olho:focus-visible { outline-color: #14593a; outline-offset: -5px; border-radius: 12px; }
+/* a caixa de aceite: a área de toque vai além do quadradinho */
+.cad-ck { display: grid; grid-template-columns: 26px 1fr; gap: 11px; align-items: start; padding: 3px 0; }
+.ent-form .cad-ck input { appearance: none; -webkit-appearance: none; position: relative; width: 26px; height: 26px; margin: 0; padding: 0; border-radius: 8px; border: 0; background: #fff; cursor: pointer; } .cad-ck input::before { content: ''; position: absolute; inset: -9px; }
+.cad-ck input:checked { background: var(--ent-ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1900' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.500 4.500 8.500-9.500'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.ent-form .cad-ck label { font-size: 13.5px; line-height: 1.45; } .cad-ck a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.cad-pe { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; margin-top: 4px; } @media (max-width: 340px) { .cad-pe .ent-volta { padding: 0 6px; font-size: 14px; } }
+.cad-sub { font-size: 14.5px; line-height: 1.4; color: rgba(255, 250, 240, .88); text-align: center; text-wrap: balance; }
+
+/* as fotos: a escolhida ganha o anel dourado, como a borda de uma ficha */
+.cad-fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 14px; justify-items: center; }
+.cad-fotos button { position: relative; width: 100%; max-width: 66px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform .14s; }
+.cad-fotos button:active { transform: scale(.95); } .cad-fotos [aria-checked="true"] { box-shadow: 0 0 0 3px var(--cad-fundo, #0a3d29), 0 0 0 6.5px var(--gold, #ffbf2e); }
+.cad-fotos [aria-checked="true"]::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 23px; height: 23px; border-radius: 50%; border: 2.5px solid var(--cad-fundo, #0a3d29); background: var(--gold, #ffbf2e) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1900' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.cad-perfil .ent-base { padding-top: calc(env(safe-area-inset-top, 0px) + 18px); } .cad-perfil .cad-fotos { margin: 5px 0 6px; }
+.ent p.cad-nome, .cad-nome { min-height: 1.4em; margin: -5px 0 0; font-size: 13.5px; line-height: 1.4; color: rgba(255, 250, 240, .86); } .ent .cad-nome.sim { color: #a9efc0; font-weight: 600; } .ent .cad-nome.nao { color: #ffd1cd; font-weight: 600; }
+
+/* a folha "Seu perfil" e a tela de trocar a senha, dentro do app */
+.cad-edita { --cad-fundo: var(--paper); display: grid; gap: 14px; margin-top: 12px; } .cad-edita .cad-fotos { grid-template-columns: repeat(6, 1fr); gap: 10px 9px; }
+.cad-edita .cad-nome { margin: -8px 0 0; color: var(--ink-2, #6a6152); } .cad-edita .cad-nome.sim { color: #14713f; font-weight: 600; } .cad-edita .cad-nome.nao { color: #b01f2c; font-weight: 600; } .cad-edita .err:empty, .cad-senha .err:empty { display: none; }
+.cad-senha .field input, .cad-edita .field input { width: 100%; }
+
+/* a foto no lugar do naipe na carta da pessoa */
+.pcard.comfoto { width: 40px; height: 40px; border-radius: 50%; background: none; } .voce .pcard.comfoto { width: 50px; height: 50px; border-radius: 50%; }
+.bigcard > .foto.mid { width: 66%; height: auto; } .mhead > .foto { flex: none; width: 54px; height: 54px; }
+
+@media (max-height: 700px) { .ent.cad-tela .ent-nome { margin-bottom: 9px; font-size: 26px; } .ent-form.cad { gap: 8px; } .ent-form .cad-campo input, .cad-olho { height: 44px; } .cad-perfil .ent-base { padding-top: calc(env(safe-area-inset-top, 0px) + 10px); } .cad-fotos { gap: 9px 14px; } .cad-perfil .cad-fotos button { max-width: 56px; } }
+@media (max-height: 600px) { .ent.cad-tela .ent-ceu { min-height: 0; } .cad-perfil .cad-fotos button { max-width: 48px; } .cad-perfil .cad-sub { font-size: 13.5px; } .ent.cad-tela .ent-nome { font-size: 24px; margin-bottom: 6px; } }
+/* celular deitado: as doze fotos em duas linhas */
+@media (max-height: 520px) and (min-width: 560px) { .cad-perfil .ent-base { width: min(100%, 560px); max-width: none; margin: 0 auto; } .cad-perfil .cad-fotos { grid-template-columns: repeat(6, 1fr); gap: 8px 12px; } .cad-perfil .cad-fotos button { max-width: 44px; } }
+@media (forced-colors: active) { .cad-ck input { appearance: auto !important; -webkit-appearance: auto !important; } .cad-fotos [aria-checked="true"] { outline: 4px solid Highlight; outline-offset: 2px; } }

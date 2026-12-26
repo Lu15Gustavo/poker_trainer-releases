@@ -1,0 +1,130 @@
+/* Um app só para todo aparelho: do celular de 280 px ao monitor.
+   Celular = o que está em app.css. Daqui em diante: aparelho largo (dobrável aberto, tablet), tela com duas colunas,
+   mesa e decisão lado a lado quando a tela é mais larga que alta, e as bordas do iPhone. */
+:root { --col: 680px; --lado: 16px; --barra: 760px; --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); }
+
+/* iPhone com o app instalado: o iOS entrega uma tela mais curta que o vidro. Com 100vh ele devolve a altura inteira; enquanto
+   não devolve (ou nas versões em que nunca devolve), a sobra aparece com a cor de fundo do html, que acompanha o que está embaixo. */
+html { background: var(--borda, #140d10); }
+@media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } }
+html.curta { --sb: 0px; } /* a sobra já afasta a barra do traço do iPhone */
+#bar { --sb: max(0px, calc(env(safe-area-inset-bottom, 0px) - 10px)); padding-left: max(var(--sl), calc((100% - var(--barra)) / 2)); padding-right: max(var(--sr), calc((100% - var(--barra)) / 2)); }
+html.curta #bar { --sb: 0px; }
+
+.tab, .head, .body, .foot { padding-left: max(var(--lado), var(--sl), calc((100% - var(--col)) / 2)); padding-right: max(var(--lado), var(--sr), calc((100% - var(--col)) / 2)); }
+#tab-jornada { padding-left: 0; padding-right: 0; }
+.head { --lado: 8px; }
+.sheet, .res, .tip, #toast { margin-left: auto; margin-right: auto; }
+.sheet { max-width: 600px; } .res { max-width: 680px; } .tip { max-width: 520px; } #toast { max-width: 460px; }
+
+/* telas estreitas de dobrável fechado */
+@media (max-width: 319px) {
+  :root { --lado: 11px; }
+  #bar span.l { font-size: 11px; } #bar .navpic { width: 27px; height: 27px; }
+  .deck, .chips { grid-template-columns: repeat(2, 1fr); } .duo { gap: 8px; } .duo > button { padding: 9px; }
+  .mecard { gap: 12px; } .bigcard { width: 87px; } .bigcard .mid { width: 44px; height: 44px; } .nm { font-size: 21px; }
+  .placa { padding-right: 12px; } .placa h2 { font-size: 16.5px; } .opt { font-size: 15.5px; } .opts.n3 .opt { font-size: 14.5px; padding: 6px 4px; }
+  .calc-row:has(select) { grid-template-columns: minmax(0, 1fr); } .nowc .nt .pic { width: 44px; height: 44px; } .nowc h2 { font-size: 18.5px; } .mesa { --bh: min(14.4cqw, 14cqh); }
+  .hello .msc { width: 119px; }
+}
+@media (max-width: 359px) { .graf text { font-size: 14px; } .evotopo .seg button { white-space: nowrap; padding-inline: 2px; font-size: 13px; } }
+
+/* ---------- tela baixa em pé (SE, Androids antigos): o conteúdo aparece antes da dobra ---------- */
+@media (max-height: 700px) and (orientation: portrait) {
+  #tab-perfil .bigcard { width: 73px; border-radius: 11px; } #tab-perfil .bigcard .mid { width: 36px; height: 36px; } #tab-perfil .bigcard .co { left: 8px; top: 7px; font-size: 16.5px; } #tab-perfil .bigcard .co.b { left: auto; top: auto; right: 8px; bottom: 7px; } #tab-perfil .bigcard .co .suit { width: 11px; height: 11px; } #tab-perfil .nm { font-size: 21px; } #tab-perfil .lvl { margin-top: 1px; } #tab-perfil .mecard dl { margin-top: 3px; gap: 0; } #tab-perfil .mecard dl div { font-size: 13px; } #tab-perfil .mecard dd { font-size: 14.5px; }
+  .res { max-height: 84%; } .res > header { padding: 8px 14px; } .res h2 { font-size: 19.5px; } .res > .seg { margin-top: 8px; } .res > .seg button { min-height: 36px; } .res .seen { margin-bottom: 5px; gap: 6px; } .res .seen .pc.mini { height: 21px; min-width: 24px; padding: 0 3px; } .res .seen .pc.mini b { font-size: 14px; } .res .seen .pc.mini .suit { width: 11px; height: 11px; } .res .seen > i { height: 18px; } .rb { padding-top: 10px; } .res footer .big { min-height: 46px; } .res > footer { padding-bottom: calc(var(--sb) + 12px); } .iconish { width: 46px; }
+  .lvup { gap: 10px; margin-bottom: 8px; padding: 6px 11px; } .flip, .flip .chip { width: 44px; height: 44px; } .lvup b { font-size: 16.5px; }
+}
+
+/* celular bem baixo: o Desafio do dia e a Revisão aparecem no Treinar sem rolar */
+@media (max-height: 600px) and (orientation: portrait) {
+  #tab-treinar .hud ~ .hud { display: none; } #tab-treinar .arena { max-width: 206px; margin-left: auto !important; margin-right: auto !important; } #tab-treinar .nexttxt b { font-size: 19.5px; } #tab-treinar .playbtn { min-height: 46px; } #tab-treinar > .col > * + * { margin-top: 9px; }
+  .ranges .rpaper { display: flex; flex-direction: column; gap: 9px; } .ranges .rpaper > * { margin-top: 0; } .ranges .rpaper:has(.paint) > .i-slider, .ranges .rpaper:has(.paint) > .picks { order: -1; margin: 0; } .ranges .rpaper:has(.paint) > .picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .ranges .rpaper .picks button { flex: none; } /* a grade não deixa rolar com o dedo: os atalhos vêm antes */
+  .hello { height: 103px; } .hello .msc { width: 114px; } .hello .bigcard { width: 68px; } .inicio .lead { font-size: 14px; line-height: 1.35; } .inicio .foot { gap: 8px; padding-top: 5px; padding-bottom: calc(var(--sb) + 5px); } .inicio .foot .btn.big { min-height: 48px; } .inicio .foot .link { min-height: 36px; }
+}
+
+/* ---------- aparelho largo: dobrável aberto e tablet em pé ---------- */
+@media (min-width: 600px) {
+  :root { --lado: 25px; --bar: 73px; } .head { --lado: 16px; }
+  #bar .navpic { width: 34px; height: 34px; } #bar span.l { font-size: 12px; }
+  .deck { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 16px 12px; } .mc .n { font-size: 14.5px; } .chips { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 20px 11px; } .chips .chip { width: 69px; height: 69px; } .chips button { font-size: 14.5px; }
+  .arena { max-width: 470px; margin-left: auto !important; margin-right: auto !important; }
+  .fase { --t: 84px; } .fase.chefe { --t: 100px; } .enf svg { width: 82px; height: 82px; } .enf.tr svg { width: 105px; height: 105px; } .voce { transform: translate(-50%, -36px); }
+  .sheet { max-height: calc(100% - 53px); } .mecard dl { max-width: 290px; }
+  .mesa { --fs: clamp(12px, min(2.3cqw, 2.3cqh), 17px); } .mesa-wrap { width: 100%; max-width: 860px; margin: 0 auto; } .dock { width: 100%; max-width: 680px; margin: 0 auto; padding-bottom: calc(var(--sb) + 23px); } .q { font-size: 18.5px; } .q.long { font-size: 16px; } .opt { min-height: 62px; font-size: 21px; } .opts.n3 .opt { font-size: 19.5px; }
+  .graf text { font-size: 8px; } .graf .gd { r: 2.8px; } .graf .ge { r: 4.4px; }
+  .rgrid { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 600px) and (min-height: 661px) { .hello { height: 222px; } }
+@media (min-width: 600px) and (min-height: 850px) { .aula .prose { font-size: 17px; } .aula .paper { padding: 23px 23px 25px; } .aula h2 { font-size: 28px; } .aula .i-q { font-size: 18.5px; } .why { font-size: 16.5px; } .cmp b { font-size: 15px; } .cmp li { min-height: 44px; } }
+
+/* ---------- mais larga que alta: mesa de um lado, decisão do outro ---------- */
+@media (min-width: 500px) and (min-aspect-ratio: 11/10) {
+  .screen.train { --lateral: min(48%, 540px); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) var(--lateral); }
+  .screen.train > .head, .screen.train > .endscreen, .screen.train > .deal-wait, .screen.train > .foot { grid-column: 1 / -1; } .screen.train > .endscreen { grid-row: 2; }
+  .screen.train:has(> .res) > .head { grid-column: 1; } /* corações e opções não ficam embaixo da resposta */
+  .screen.train > .res > header { padding-top: calc(var(--st) + 12px); }
+  .screen.train > .head { padding-left: max(7px, var(--sl)); padding-right: max(7px, var(--sr)); }
+  .screen.train > .mesa-wrap { grid-area: 2 / 1; padding: 0 0 14px max(10px, var(--sl)); width: 100%; max-width: 1000px; max-height: 760px; margin: auto; height: 100%; }
+  .screen.train > .dock { grid-area: 2 / 2; align-self: center; max-width: none; max-height: 100%; margin: 0; padding: 7px max(16px, var(--sr)) 16px 16px; }
+  .screen.train > .res { left: auto; top: 0; width: var(--lateral); max-width: none; height: auto; max-height: none; border-radius: 23px 0 0 23px; padding-right: var(--sr); }
+  .screen.train > .res.still { animation: none; }
+  .screen.train > .res.tall { min-height: 0; max-height: none; }
+  .screen.train > .tip { left: auto; right: max(16px, var(--sr)); width: calc(var(--lateral) - 32px); margin: 0; }
+}
+
+@media (min-width: 1600px) { .screen.train { padding-inline: calc((100% - 1371px) / 2); } .screen.train > .res { right: calc((100% - 1371px) / 2); border-radius: 23px; top: 16px; bottom: 16px; } .screen.train > .tip { right: calc((100% - 1371px) / 2 + 16px); } }
+
+/* ---------- celular deitado ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --bar: 52px; --col: 640px; }
+  #bar .navpic { width: 24px; height: 24px; } #bar button { padding-bottom: 4px; } #bar span.l { margin-top: 0; line-height: 12.5px; } .dot { top: 4px; }
+  .sheet { max-height: 94%; } .sheet .in { padding-bottom: calc(var(--sb) + 12px); } .sheet .in > * + * { margin-top: 9px; } .sheet .btn.big { min-height: 46px; } .mhead .pic { width: 44px; height: 44px; }
+  .hello { display: none; } .inicio .hello + h1 { margin-top: 5px; } .tab h1 { font-size: 23px; } .tab .btn.big { min-height: 44px; font-size: 18.5px; }
+  .empty { padding: 11px 16px 12px; } .empty .navpic, #tab-aprender .nowc .pic { display: none; } .empty p { margin: 4px 0 9px; } .nowc .nt { margin-bottom: 9px; }
+  .q { font-size: 15.5px; margin-bottom: 7px; } .q.long { font-size: 14px; } .opt { min-height: 46px; font-size: 17.5px; } .opts.n3 .opt { font-size: 16.5px; } .opts { gap: 8px 7px; }
+  .screen.train > .res { border-radius: 0; } .screen.train > .res > header { padding: calc(var(--st) + 6px) 14px 6px; } .res h2 { font-size: 17.5px; } .res .vi { width: 25px; height: 25px; font-size: 13px; } .res > .seg { margin-top: 6px; } .res > .seg button { min-height: 36px; white-space: nowrap; padding-inline: 4px; } .rb { padding: 8px 14px 5px; } .res .seen { display: none; } .why { font-size: 14.5px; } .lvup { gap: 9px; margin-bottom: 7px; padding: 5px 9px; } .flip, .flip .chip { width: 34px; height: 34px; } .lvup b { font-size: 15px; } .res footer .big { min-height: 44px; } .iconish { min-height: 44px; } .res > footer { padding-top: 5px; padding-bottom: calc(var(--sb) + 9px); }
+  .ranges .rgrid { width: 100%; max-width: max(222px, calc(100dvh - 116px)); margin-inline: auto; } .graf text { font-size: 12px; } .evotopo .seg button { white-space: nowrap; padding-inline: 2px; }
+  .jhud h1 { font-size: 19.5px; } .ests.g .est { width: 44px; height: 44px; } .ests.g .est:nth-child(2) { width: 53px; height: 53px; }
+  .endscreen { padding-top: 5px; } .bigscore h2 { margin: 2px 0; } .bigscore p { margin-top: 0; } .endscreen .btn.big { min-height: 44px; }
+  .mesa .blinds { display: none; } .inicio .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .inicio .foot .btn { width: auto; margin: 0; min-height: 44px; font-size: 16.5px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  /* Perfil: a carta de um lado, o conteúdo do outro */
+  #tab-perfil { --col: 760px; display: grid; grid-template-columns: 252px minmax(0, 1fr); column-gap: 21px; align-items: start; align-content: start; } #tab-perfil > .col + .col { margin-top: 0; } #tab-perfil .bigcard { width: 78px; } #tab-perfil .bigcard .mid { width: 37px; height: 37px; } #tab-perfil .nm { font-size: 20px; } #tab-perfil .mecard { gap: 13px; } #tab-perfil dl { margin-top: 4px; gap: 0; } #tab-perfil dl div { font-size: 13px; }
+  /* Treinar: a mesa de um lado, o botão do outro, tudo antes da dobra */
+  #tab-treinar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-content: start; } #tab-treinar > .col { display: contents; } #tab-treinar > .col > * { grid-column: 1 / -1; margin-top: 12px; }
+  #tab-treinar .hud:first-child { grid-area: 1 / 1; } #tab-treinar .hud ~ .hud { display: none; } #tab-treinar .seg { grid-area: 1 / 2; } #tab-treinar .arena { grid-area: 2 / 1 / span 4; max-width: 260px; justify-self: center; }
+  #tab-treinar .nexttxt { grid-area: 2 / 2; align-self: end; margin-top: 12px !important; } #tab-treinar .playbtn { grid-area: 3 / 2; } #tab-treinar [data-resume] { grid-area: 4 / 2; } #tab-treinar .duo { grid-row: 6; } #tab-treinar h2 { grid-row: 7; } #tab-treinar .deck { grid-row: 8; }
+}
+
+/* ---------- duas colunas: tablet deitado e computador ---------- */
+@media (min-width: 860px) and (min-aspect-ratio: 1/1) {
+  :root { --col: 1080px; }
+  .screen > .head, .screen > .body, .screen > .foot { --col: 720px; }
+  .chips { grid-template-columns: repeat(3, 1fr); max-width: 540px; margin-inline: auto; } .chips .chip { width: 82px; height: 82px; } .chips button { font-size: 15.5px; }
+  .tab:has(> .col) { display: grid; grid-template-columns: minmax(330px, 5fr) minmax(0, 6fr); column-gap: 36px; align-content: start; align-items: start; }
+  .tab:has(> .col) > :not(.col) { grid-column: 1 / -1; } .tab > .col + .col { margin-top: 12px; } .tab > .col + .col > h2:first-child, .blocos > div > h2:first-child { margin-top: 0; }
+  #tab-aprender > .seg { max-width: 520px; } #tab-aprender > .col, #tab-aprender > .blocos { margin-top: 23px !important; }
+  .blocos { columns: 2; column-gap: 25px; margin-top: 23px; } .blocos > * { break-inside: avoid; margin: 0 0 23px !important; } .p-evolucao .blocos { columns: 1; } .p-ajustes .blocos { columns: 1; } .graf text { font-size: 8.5px; }
+  .gruda { position: sticky; top: 11px; } .bigcard { width: 134px; } .mecard { gap: 23px; }
+}
+@media (min-width: 860px) and (min-aspect-ratio: 1/1) and (max-height: 850px) { #tab-treinar .arena { max-width: 370px; } }
+@media (min-width: 860px) and (min-height: 501px) and (max-height: 900px) { .body .rgrid { max-width: min(560px, calc(100dvh - 330px)); } }
+@media (min-width: 1160px) and (min-aspect-ratio: 1/1) { .p-evolucao .blocos, .p-ajustes .blocos { columns: 2; column-gap: 21px; } .graf text { font-size: 10.5px; } #tab-perfil { --col: 1240px; grid-template-columns: 330px minmax(0, 1fr) !important; } }
+@media (min-width: 860px) and (min-height: 620px) {
+  .tab { padding-top: calc(var(--st) + 27px); }
+  .sheet { bottom: auto; top: 50%; translate: 0 -50%; border-radius: 23px; } .sheet .in { padding: 21px 21px 23px; }
+  .sheet .grab { position: absolute; z-index: 2; right: 9px; top: 9px; width: 44px; margin: 0; padding: 0; align-items: center; justify-content: center; touch-action: auto; } .sheet .grab::before { content: "\00d7"; width: auto; height: auto; margin: 0; background: none; color: var(--ink-2); font: 400 28px/1 "Rubik", sans-serif; } .sheet .in > h2:first-child, .sheet .in > .mhead { padding-right: 36px; } .sheet .vh { padding-right: 53px; margin-top: -21px; border-radius: 23px 23px 0 0; } .sheet.resp .grab::before { color: #fff; }
+}
+
+/* mouse: o cursor passa por cima e a peça responde; a barra de rolagem aparece fininha */
+@media (hover: hover) and (pointer: fine) {
+  .tab, .body, .rb, .sheet .in, .dock { scrollbar-width: thin; scrollbar-color: rgba(255, 250, 240, .35) transparent; } .rb, .sheet .in { scrollbar-color: #b9ae95 transparent; }
+  .gira { top: 38%; width: 44px; height: 44px; overflow: visible; clip-path: none; display: grid; place-items: center; border-radius: 13px; background: rgba(8, 26, 17, .72); color: var(--cream); font-size: 16.5px; } .gira.e { left: 0; } .gira.d { right: 0; }
+  .btn:hover:not(:disabled), .row:hover, .choice:hover { filter: brightness(1.045); } .deck button.mc:hover { transform: translateY(-4px); } .chips button:hover .chip, .fase:hover .chip { transform: translateY(-3px); } #bar button:hover { color: var(--cream); } #bar button:not([aria-current]):hover .navpic { filter: none; }
+}
+
+/* celular pequeno deitado: a mesa tem pouco mais de 250 px de altura */
+@media (max-height: 340px) and (min-aspect-ratio: 11/10) { .mesa { --fs: 11px; } .pod { min-width: 44px; padding: 1px 4px; line-height: 1.12; } .backs { top: -8px; } .backs i { width: 12px; height: 16px; } .pod > .act { margin-top: 1px; padding: 1px 6px; } }
+@media (max-width: 600px) and (min-aspect-ratio: 11/10) { .opts.n3 .opt { font-size: 14px; padding: 5px 2px; } .opts.n3 .opt small { font-size: 12px; } }
